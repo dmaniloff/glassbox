@@ -184,6 +184,8 @@ At runtime, the backend:
 4. Dispatches to `Diagnostic.reduce()` for each enabled signal, optionally calling `Diagnostic.accumulate()` to merge local results into a running global state.
 5. Emits snapshots via the handler pipeline (JSONL, OTel, or custom).
 
+The backend wraps vLLM's Triton attention kernel and computes diagnostics separately in PyTorch on the captured `Q` and `K` tensors, with an optional fused Triton kernel for matrix-vector products on CUDA.
+
 This lets you observe attention structure during real generation rather than in a separate offline re-run.
 
 ## The Diagnostic Protocol
