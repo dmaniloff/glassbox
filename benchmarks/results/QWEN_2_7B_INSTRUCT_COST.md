@@ -67,7 +67,7 @@ $ /opt/pytorch/bin/python benchmarks/bench.py compare benchmarks/results/2026030
      delta                  | n/a        | n/a         | n/a         | n/a        | n/a        | -0.4%
 
 
-# Notes relative to complexity analysis in MATRIX_FREE_SVD.md
+# Notes on the [matrix-free implementation](../../README.md#how-we-avoid-materializing-the-full-l-x-l-matrix)
 
 - **TTFT: ~unchanged (no SVD during prefill)** -- Confirmed. TTFT p50 deltas are small (+2-8%), likely noise from enforce_eager overhead rather than SVD. The vanilla_eager baseline shows +1.3% TTFT vs vanilla, confirming eager mode accounts for most of the TTFT shift.
 
